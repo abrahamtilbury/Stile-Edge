@@ -4069,7 +4069,7 @@ button {
     .service-feature--gallery.is-gallery-open
     .service-content p {
         margin-bottom: 10px;
-        font-size: 13px;
+        font-size: 14px;
         line-height: 1.5;
     }
 
@@ -4119,8 +4119,8 @@ button {
 
     .home-page .service-content p {
         margin-bottom: 10px;
-        font-size: 12.5px;
-        line-height: 1.45;
+        font-size: 14px;
+        line-height: 1.5;
     }
     
     /* Compact homepage cards */
