@@ -747,7 +747,7 @@ button {
     height: 38px;
     z-index: 400;
     border-bottom: 1px solid rgba(255, 255, 255, .12);
-    background: rgba(0, 0, 0, .33);
+    background: rgba(0, 0, 0, .45);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     color: var(--logo-gold);        
@@ -819,8 +819,8 @@ button {
     pointer-events: none;
     background: linear-gradient(
         to bottom,
-        rgba(0, 0, 0, .32) 0%,
-        rgba(0, 0, 0, .14) 45%,
+        rgba(0, 0, 0, .45) 0%,
+        rgba(0, 0, 0, .22) 45%,
         transparent 100%
     );
 }
