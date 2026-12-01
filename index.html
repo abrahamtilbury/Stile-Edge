@@ -185,14 +185,53 @@
                      width="1122"
                      height="363">
             </a>
-            <nav class="desktop-nav" aria-label="Primary navigation">
-                <a href="index.html" aria-current="page">Home</a>
-                <a href="about.html">About</a>
-                <a href="profiles.html">Profiles</a>
-                <a href="designideas.html">Design Ideas</a>
-                <a href="gallery.html">Gallery</a>
-                <a href="contact.html">Contact</a>
-            </nav>
+            <div class="header-navigation">
+            
+                <nav class="desktop-nav" aria-label="Primary navigation">
+                    <a href="index.html" aria-current="page">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="profiles.html">Profiles</a>
+                    <a href="designideas.html">Design Ideas</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="contact.html">Contact</a>
+            
+                    <button
+                        class="site-search-trigger"
+                        type="button"
+                        aria-label="Search website"
+                        aria-expanded="false"
+                        aria-controls="site-search"
+                        hidden
+                    ></button>
+                </nav>
+            
+                <form
+                    id="site-search"
+                    class="site-search"
+                    role="search"
+                    hidden
+                >
+                    <input
+                        id="site-search-input"
+                        type="search"
+                        placeholder="Search Stile Edge..."
+                        aria-label="Search profiles and services"
+                        autocomplete="off"
+                    >
+            
+                    <button
+                        class="site-search-close"
+                        type="button"
+                        aria-label="Close search"
+                    ></button>
+            
+                    <div class="site-search-results" hidden>
+                        <p class="site-search-status" role="status"></p>
+                        <ul id="site-search-results"></ul>
+                    </div>
+                </form>
+            
+            </div>
             <button
                 class="menu-button"
                 type="button"
@@ -212,6 +251,15 @@
             <a href="designideas.html">Design Ideas</a>
             <a href="gallery.html">Gallery</a>
             <a href="contact.html">Contact</a>
+            <button
+                class="mobile-search-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-search"
+                hidden
+            >
+                Search website
+            </button>
         </nav>
     </header>
 
