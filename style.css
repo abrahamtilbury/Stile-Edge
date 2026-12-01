@@ -750,10 +750,10 @@ button {
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     color: var(--logo-gold);        
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: .08em;
-    line-height: 1;
+    line-height: 1.2;
     text-transform: uppercase;
 }
 
@@ -2783,7 +2783,6 @@ button {
 
 @media (max-width: 1050px) {
     .top-bar {
-        font-size: 8px;
         letter-spacing: .06em;
     }
     
