@@ -139,6 +139,7 @@ html {
     color-scheme: dark;
     scroll-padding-top: 110px;
     scroll-behavior: smooth;
+    overscroll-behavior-y: none;
 }
 
 
