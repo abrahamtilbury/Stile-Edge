@@ -4453,3 +4453,234 @@ button {
 }
 
 
+/* =========================================================
+   SHARED HEADER - SITE SEARCH
+========================================================= */
+
+.header-navigation {
+    min-width: 0;
+}
+
+.header-navigation [hidden],
+.mobile-search-trigger[hidden] {
+    display: none !important;
+}
+
+/* Search and close buttons */
+
+.site-search-trigger,
+.site-search-close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--cta-gold);
+    cursor: pointer;
+}
+
+.site-search-trigger::before,
+.site-search-close::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    -webkit-mask: var(--search-icon) center / contain no-repeat;
+    mask: var(--search-icon) center / contain no-repeat;
+}
+
+.site-search-trigger {
+    --search-icon: url("icons/search.svg");
+}
+
+.site-search-close {
+    --search-icon: url("icons/x-lg.svg");
+}
+
+.site-search-trigger:hover,
+.site-search-close:hover {
+    background: rgba(214, 175, 92, .10);
+}
+
+/* Search input */
+
+.site-search {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 8px;
+}
+
+.site-search input {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--cta-gold);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+}
+
+.site-search input::placeholder {
+    color: var(--text-muted);
+}
+
+.site-search input:focus-visible {
+    outline: 2px solid var(--cta-gold);
+    outline-offset: 3px;
+}
+
+/* Search results */
+
+.site-search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    max-height: min(320px, 45vh);
+    overflow-y: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, .35);
+}
+
+.site-search-status {
+    margin: 0;
+    padding: 12px 16px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.site-search-results ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-search-results a {
+    display: block;
+    padding: 14px 16px;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.site-search-results a:hover,
+.site-search-results a:focus-visible {
+    background: var(--surface-2);
+    color: var(--cta-gold);
+}
+
+.site-search-results a:focus-visible {
+    outline-offset: -3px;
+}
+
+/* Mobile search entry */
+
+.mobile-search-trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 24px;
+    border: 0;
+    background: transparent;
+    color: var(--cta-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+}
+
+.has-site-search .mobile-menu.open {
+    max-height: min(420px, 70vh);
+    overflow-y: auto;
+}
+
+/* Make room for desktop search icon */
+
+@media (min-width: 961px) and (max-width: 1200px) {
+    .header-navigation .desktop-nav {
+        gap: 10px;
+    }
+
+    .header-navigation .desktop-nav a + a::before {
+        margin-right: 10px;
+    }
+}
+
+/* Search panel on compact screens */
+
+@media (max-width: 960px) {
+
+    .has-site-search .header-navigation {
+        display: none;
+    }
+
+    .has-site-search.is-search-open .header-navigation {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: var(--page-padding);
+        right: var(--page-padding);
+        z-index: 30;
+    }
+
+    .has-site-search .desktop-nav {
+        display: none;
+    }
+}
+
+/* Use existing hamburger design at tablet widths */
+
+@media (min-width: 721px) and (max-width: 960px) {
+
+    .has-site-search .header-inner {
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+    }
+
+    .has-site-search .menu-button {
+        appearance: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 6px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--logo-gold);
+        cursor: pointer;
+    }
+
+    .has-site-search .menu-button span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: currentColor;
+    }
+
+    .has-site-search .menu-button[aria-expanded="true"] span:first-child {
+        transform: translateY(4px) rotate(45deg);
+    }
+
+    .has-site-search .menu-button[aria-expanded="true"] span:last-child {
+        transform: translateY(-4px) rotate(-45deg);
+    }
+}
+
