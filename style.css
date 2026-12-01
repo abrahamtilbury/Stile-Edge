@@ -830,7 +830,7 @@ button {
         calc(100% - (var(--page-padding) * 2)),
         var(--max-width)
     );
-    min-height: 76px;
+    min-height: 92px;
     margin-inline: auto;
     display: grid;
     grid-template-columns: 280px minmax(0, 1fr);
