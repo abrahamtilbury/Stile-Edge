@@ -104,6 +104,11 @@
             keywords: "about company business history team"
         },
         {
+            title: "Careers — Work with Stile Edge",
+            url: "about.html#careers",
+            keywords: "career careers job jobs employment recruitment hiring vacancy vacancies work worker factory labourer laborer machine operator apprentice apprenticeship trainee training resume cv apply application join team staff"
+        },
+        {
             title: "Request a Quote",
             url: "contact.html#contact-form",
             keywords: "quote pricing price prices cost costs enquiry inquiry estimate"
