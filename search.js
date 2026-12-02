@@ -242,7 +242,7 @@
         if (returnFocus) {
 
             if (window.matchMedia("(max-width: 960px)").matches) {
-                menuButton?.focus();
+                mobileTrigger?.focus();
             } else {
                 trigger.focus();
             }
