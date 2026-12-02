@@ -717,6 +717,50 @@ button {
     display: none !important;
 }
 
+/* =========================================================
+   4.5 PROFILE RESOURCES
+========================================================= */
+
+.profile-resources {
+    padding-block: var(--space-6);
+}
+
+.brochure-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    color: var(--cta-gold);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color .2s ease;
+}
+
+.brochure-link svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.brochure-link svg:last-child {
+    width: 16px;
+    height: 16px;
+}
+
+.brochure-link:hover {
+    color: var(--accent-bright);
+}
+
+.brochure-link:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 /* ==========================
    5. Shared Layout
 ========================== */
