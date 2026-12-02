@@ -48,6 +48,26 @@
             url: "profiles.html#pencil-round",
             keywords: "pencil round rounded soft edge steps coping"
         },
+       {
+            title: "Laminated Full Bullnose",
+            url: "profiles.html#laminated-full-bullnose",
+            keywords: "laminated laminate full bullnose rounded thick edge pool coping"
+        },
+        {
+            title: "Laminated Round Edge",
+            url: "profiles.html#laminated-round-edge",
+            keywords: "laminated laminate round rounded upper edge thick coping"
+        },
+        {
+            title: "Laminated Flat Edge Bevel",
+            url: "profiles.html#laminated-flat-edge-bevel",
+            keywords: "laminated laminate flat square bevel bevelled beveled thick edge"
+        },
+        {
+            title: "Round Edge Apron",
+            url: "profiles.html#round-edge-apron",
+            keywords: "round rounded apron fascia vertical deep edge pool coping"
+        },
         {
             title: "Mitred Apron",
             url: "profiles.html#mitred-apron",
