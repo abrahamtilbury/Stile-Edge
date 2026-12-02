@@ -1319,7 +1319,12 @@ button {
 #full-bullnose,
 #flat-edge-bevel,
 #pencil-round,
+#laminated-profiles,
+#laminated-full-bullnose,
+#laminated-round-edge,
+#laminated-flat-edge-bevel,
 #mitred-apron,
+#round-edge-apron,
 #flat-edge-bevel-apron,
 #step-tread-grooves,
 #custom-profiles {
@@ -4715,3 +4720,14 @@ button {
     }
 }
 
+/* Preserve complete catalogue product profiles */
+
+:is(
+    #laminated-full-bullnose,
+    #laminated-round-edge,
+    #laminated-flat-edge-bevel,
+    #round-edge-apron
+).is-gallery-open .service-gallery-slide img {
+    object-fit: contain;
+    transform: none;
+}
