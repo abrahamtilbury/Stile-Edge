@@ -3996,11 +3996,6 @@ button {
         margin-bottom: 16px;
     }
 
-    .hero-text {
-        font-size: 15px;
-        margin: 0;
-    }
-
     .hero-actions {
         position: absolute;
         left: max(
