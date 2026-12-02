@@ -1616,6 +1616,59 @@ button {
     transform: translateX(2px);
 }
 
+/* -------------------------
+   Trade testimonial metadata
+------------------------- */
+
+.review-trade-source {
+    cursor: default;
+    pointer-events: none;
+}
+
+.review-location {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* -------------------------
+   Google review actions
+------------------------- */
+
+.reviews-overview-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+}
+
+.reviews-view-link,
+.reviews-write-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.reviews-view-link {
+    color: var(--text-muted);
+}
+
+.reviews-write-link {
+    padding: 10px 16px;
+    border: 1px solid var(--cta-gold);
+    color: var(--cta-gold);
+}
+
+.reviews-write-link:hover {
+    background: var(--cta-gold);
+    color: var(--dark);
+}
+
 /* ==========================
    7.4 SHARED FEATURE MODULE
 ============================== */
