@@ -76,7 +76,7 @@
         {
             title: "Flat Edge Bevel Apron",
             url: "profiles.html#flat-edge-bevel-apron",
-            keywords: "apron laminated laminate thick deep bevel square edge"
+            keywords: "apron fascia vertical thick deep bevel bevelled beveled square edge"
         },
         {
             title: "Step Tread Grooves",
