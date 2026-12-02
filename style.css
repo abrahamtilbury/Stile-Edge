@@ -4712,21 +4712,28 @@ button {
 
 /* Mobile search entry */
 
+/* Mobile search button */
+
 .mobile-search-trigger {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 52px;
-    padding: 0 24px;
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
     border: 0;
+    border-radius: 8px;
     background: transparent;
     color: var(--cta-gold);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    text-align: left;
     cursor: pointer;
+}
+
+.mobile-search-trigger::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    -webkit-mask: url("icons/search.svg") center / contain no-repeat;
+    mask: url("icons/search.svg") center / contain no-repeat;
 }
 
 .has-site-search .mobile-menu.open {
@@ -4746,37 +4753,72 @@ button {
     }
 }
 
-/* Search panel on compact screens */
+/* Search within the mobile navigation bar */
 
 @media (max-width: 960px) {
 
-    .has-site-search .header-navigation {
+    .has-site-search .header-inner {
+        grid-template-columns: minmax(0, 1fr) 44px 44px;
+        gap: 8px;
+    }
+
+    .has-site-search .site-logo {
+        min-width: 0;
+    }
+
+    .has-site-search .site-logo-mark {
+        flex-shrink: 0;
+    }
+
+    .has-site-search .site-logo-wordmark {
+        min-width: 0;
+    }
+
+    .has-site-search .mobile-search-trigger {
+        display: grid;
+    }
+
+    .has-site-search .header-navigation,
+    .has-site-search .desktop-nav {
+        display: none;
+    }
+
+    .has-site-search.is-search-open .header-inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .has-site-search.is-search-open .site-logo,
+    .has-site-search.is-search-open .mobile-search-trigger,
+    .has-site-search.is-search-open .menu-button {
         display: none;
     }
 
     .has-site-search.is-search-open .header-navigation {
         display: block;
-        position: absolute;
-        top: 100%;
-        left: var(--page-padding);
-        right: var(--page-padding);
-        z-index: 30;
+        width: 100%;
     }
 
-    .has-site-search .desktop-nav {
-        display: none;
+    .has-site-search.is-search-open {
+        background: var(--surface);
+    }
+
+    .site-search {
+        grid-template-columns: minmax(0, 1fr) 44px;
+    }
+
+    .site-search-close {
+        width: 44px;
+        height: 44px;
+    }
+
+    .site-search::before {
+        top: 22px;
     }
 }
 
 /* Use existing hamburger design at tablet widths */
 
 @media (min-width: 721px) and (max-width: 960px) {
-
-    .has-site-search .header-inner {
-        grid-template-columns: 1fr auto;
-        gap: 12px;
-    }
-
     .has-site-search .menu-button {
         appearance: none;
         display: flex;
