@@ -114,6 +114,11 @@
             keywords: "tiles tile types porcelain ceramic stone travertine profiles services products"
         },
         {
+            title: "Tile Brochure (PDF)",
+            url: "documents/tile-brochure.pdf",
+            keywords: "brochure catalogue catalog pdf download printable product guide specifications"
+        },
+        {
             title: "Project Gallery",
             url: "gallery.html",
             keywords: "gallery photos pictures images examples projects inspiration"
