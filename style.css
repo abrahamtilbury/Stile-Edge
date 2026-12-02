@@ -3300,11 +3300,13 @@ button {
 
 .portfolio-page .portfolio-viewer {
     --portfolio-ratio: 1.333333;
-
+    --portfolio-gutter: 48px;
+    position: fixed;
+    inset: 0;
     width: min(
         1440px,
-        calc(100vw - 32px),
-        calc((100dvh - 32px) * var(--portfolio-ratio))
+        calc(100vw - var(--portfolio-gutter) * 2),
+        calc((100dvh - var(--portfolio-gutter) * 2) * var(--portfolio-ratio))
     );
     max-width: none;
     max-height: none;
@@ -3317,6 +3319,12 @@ button {
     background: transparent;
     color: #fff;
     box-shadow: 0 16px 64px rgba(0,0,0,.35);
+}
+
+@media (max-width: 700px), (max-height: 520px) {
+    .portfolio-page .portfolio-viewer {
+        --portfolio-gutter: 12px;
+    }
 }
 
 .portfolio-page .portfolio-viewer::backdrop {
