@@ -1369,7 +1369,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const thumbnail = items[activeIndex].querySelector('img');
         if (!thumbnail) return;
+        const imageWidth =
+            thumbnail.naturalWidth ||
+            Number(thumbnail.getAttribute('width'));
 
+        const imageHeight =
+            thumbnail.naturalHeight ||
+            Number(thumbnail.getAttribute('height'));
+
+        viewer.style.setProperty(
+            '--portfolio-ratio',
+            imageWidth > 0 && imageHeight > 0
+                ? String(imageWidth / imageHeight)
+                : String(4 / 3)
+        );
         expanded.src = thumbnail.getAttribute('src');
         expanded.alt = thumbnail.alt;
         caption.textContent = thumbnail.alt;
@@ -1518,7 +1531,17 @@ document.addEventListener('DOMContentLoaded', () => {
         event => event.preventDefault(),
         { passive: false }
     );
+    expanded.addEventListener('load', () => {
+        if (!expanded.naturalWidth || !expanded.naturalHeight) return;
 
+        viewer.style.setProperty(
+            '--portfolio-ratio',
+            String(expanded.naturalWidth / expanded.naturalHeight)
+        );
+
+        clampPan();
+        renderZoom();
+    });
     expanded.addEventListener('dragstart', event => {
         event.preventDefault();
     });
