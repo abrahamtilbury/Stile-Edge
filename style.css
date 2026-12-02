@@ -4862,3 +4862,43 @@ button {
     object-fit: contain;
     transform: none;
 }
+
+:is(
+    #laminated-full-bullnose,
+    #round-edge-apron
+).is-gallery-open .service-detail-image {
+    aspect-ratio: 8 / 5;
+    align-self: center;
+}
+
+:is(
+    #laminated-round-edge,
+    #laminated-flat-edge-bevel
+).is-gallery-open .service-detail-image {
+    aspect-ratio: 95 / 54;
+    align-self: center;
+}
+
+@media (min-width: 721px) {
+
+    :is(
+        #laminated-full-bullnose,
+        #laminated-round-edge,
+        #laminated-flat-edge-bevel,
+        #round-edge-apron
+    ).is-gallery-open .service-detail-grid {
+        grid-template-columns:
+            minmax(0, 1.5fr)
+            minmax(270px, 1fr);
+    }
+
+    :is(
+        #laminated-full-bullnose,
+        #laminated-round-edge,
+        #laminated-flat-edge-bevel,
+        #round-edge-apron
+    ).is-gallery-open .service-detail-main h2 {
+        font-size: clamp(28px, 3vw, 36px);
+        gap: 12px;
+    }
+}
