@@ -1124,19 +1124,13 @@ document.addEventListener('DOMContentLoaded', () => {
     -------------------------- */
 
     function syncTrackHeight() {
-        if (!mobileQuery.matches) {
-            track.style.height = '';
-            return;
-        }
-
-        const activeSlide =
-            slides[currentIndex];
-
-        if (!activeSlide) return;
-
         requestAnimationFrame(() => {
+            const activeSlide = slides[currentIndex];
+
+            if (!activeSlide) return;
+
             track.style.height =
-                `${activeSlide.scrollHeight}px`;
+                `${Math.ceil(activeSlide.getBoundingClientRect().height)}px`;
         });
     }
 
