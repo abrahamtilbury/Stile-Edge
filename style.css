@@ -1966,7 +1966,7 @@ button {
 .about-hero h1 {
     max-width: 800px;
     margin: 0 0 24px;
-    font-size: clamp(52px, 7vw, 96px);
+    font-size: clamp(44px, 5vw, 64px);
     line-height: .9;
     letter-spacing: -.055em;
     color: #FFFFFF;
@@ -2917,7 +2917,6 @@ button {
     }
 
     .hero h1 {
-        font-size: clamp(40px, 5vw, 64px);
         margin-bottom: 16px;
     }
 
