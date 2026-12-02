@@ -3308,7 +3308,7 @@ button {
     );
     max-width: none;
     max-height: none;
-    height: auto;
+    height: fit-content;
     margin: auto;
     padding: 0;
     overflow: hidden;
