@@ -3300,7 +3300,7 @@ button {
 
 .portfolio-page .portfolio-viewer {
     --portfolio-ratio: 1.333333;
-    --portfolio-gutter: 48px;
+    --portfolio-gutter: var(--page-padding);
     position: fixed;
     inset: 0;
     width: min(
@@ -3319,12 +3319,6 @@ button {
     background: transparent;
     color: #fff;
     box-shadow: 0 16px 64px rgba(0,0,0,.35);
-}
-
-@media (max-width: 700px), (max-height: 520px) {
-    .portfolio-page .portfolio-viewer {
-        --portfolio-gutter: 12px;
-    }
 }
 
 .portfolio-page .portfolio-viewer::backdrop {
