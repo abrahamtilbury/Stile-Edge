@@ -588,56 +588,30 @@
             </div>
         </section>
          <section class="about-cta portfolio-cta" aria-labelledby="portfolio-cta-heading">
-
             <div class="about-cta-inner">
-
                 <h2 id="portfolio-cta-heading">Have a project in mind?<span>Let's finish the edge.</span></h2>
-
                 <p>Send us your tile details and dimensions. We'll help you choose a suitable profile.</p>
-
                 <div class="about-cta-actions">
-
                     <a href="contact.html#contact-form" class="button button-primary">
-
                         <span class="button-label">Send Enquiry</span>
-
                         <span class="button-arrow" aria-hidden="true">
-
                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-
                         </span>
-
                     </a>
-
                 </div>
-
             </div>
-
         </section>
-
-
 </main>
         <!-- =========================
-
              3.4 LARGE IMAGE VIEWER
-
              Native dialog provides focus trapping and Escape.
-
         ========================== -->
-
         <dialog class="portfolio-viewer" data-portfolio-viewer aria-label="Expanded project photograph viewer">
-
             <div class="portfolio-viewer-panel">
-
                 <button class="portfolio-viewer-close" type="button" data-portfolio-close aria-label="Close expanded photograph">✕</button>
-
                 <div class="portfolio-viewer-stage" data-portfolio-stage>
-
                     <button class="portfolio-viewer-arrow portfolio-viewer-prev" type="button" data-portfolio-prev aria-label="Previous photograph">‹</button>
-
                     <figure class="portfolio-viewer-figure">
-
-                        
                         <div class="portfolio-viewer-image-viewport"
                              data-portfolio-image-viewport>
                             <img
@@ -649,28 +623,19 @@
                                 draggable="false"
                             >
                         </div>
-
-
-                        <figcaption class="portfolio-viewer-caption">
-
+                        <figcaption
+                            class="portfolio-viewer-caption"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        >
                             <span data-portfolio-counter>01 / 24</span>
-
-                            <span data-portfolio-caption aria-live="polite" aria-atomic="true">Project photograph</span>
-
+                            <span data-portfolio-caption>Project photograph</span>
                         </figcaption>
-
                     </figure>
-
                     <button class="portfolio-viewer-arrow portfolio-viewer-next" type="button" data-portfolio-next aria-label="Next photograph">›</button>
-
                 </div>
-
-                <p class="portfolio-viewer-hint">Swipe to browse · Pinch to zoom · Esc to close</p>
-
             </div>
-
         </dialog>
-    
     <!-- =========================
          4. FOOTER
     ========================== -->
