@@ -722,7 +722,13 @@ button {
    4.5 PROFILE RESOURCES
 ========================================================= */
 
+.services-page-body #custom-profiles {
+    margin-bottom: 0;
+}
+
 .profile-resources {
+    display: flex;
+    justify-content: center;
     padding-block: var(--space-6);
 }
 
