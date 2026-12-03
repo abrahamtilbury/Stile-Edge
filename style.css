@@ -3019,6 +3019,21 @@ button {
 
 }
 
+/* Simplified top bar in hamburger navigation mode */
+
+@media (max-width: 960px) {
+    .top-bar .top-bar-mobile,
+    .top-bar .top-bar-address,
+    .top-bar .top-bar-hours {
+        display: none;
+    }
+
+    .top-bar-inner {
+        justify-content: center;
+        gap: var(--space-5);
+    }
+}
+
 @media (max-width: 1100px) {
     .profiles-intro {
         grid-template-columns: 1fr;
@@ -3883,13 +3898,6 @@ button {
         overflow: hidden;
     }
 
-    .top-bar .top-bar-mobile,
-    .top-bar .top-bar-address,
-    .top-bar .top-bar-hours {
-        display: none;
-    }
-
-    
     .site-header {
         top: 40px;
         background: transparent;
