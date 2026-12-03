@@ -1362,34 +1362,158 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* Display selected photograph */
 
-    function display(index) {
+    let navigationBusy = false;
+    let navigationVersion = 0;
+    let photoFade = null;
+    
+    const photoCache = new Map();
+    
+    function preparePhoto(index) {
+        if (!photoCache.has(index)) {
+            const thumbnail = items[index].querySelector('img');
+            const photo = new Image();
+    
+            photo.src = thumbnail.getAttribute('src');
+    
+            const ready = photo.decode().then(() => photo);
+    
+            photoCache.set(index, ready);
+    
+            ready.catch(() => {
+                if (photoCache.get(index) === ready) {
+                    photoCache.delete(index);
+                }
+            });
+        }
+    
+        return photoCache.get(index);
+    }
+    
+    function preloadNeighbours() {
+        const previous =
+            (activeIndex - 1 + items.length) % items.length;
+    
+        const next =
+            (activeIndex + 1) % items.length;
+    
+        for (const index of photoCache.keys()) {
+            if (![previous, activeIndex, next].includes(index)) {
+                photoCache.delete(index);
+            }
+        }
+    
+        preparePhoto(previous).catch(() => {});
+        preparePhoto(next).catch(() => {});
+    }
+    
+    function commitPhoto(index, preparedPhoto = null) {
         resetZoom();
-
-        activeIndex = (index + items.length) % items.length;
-
-        const thumbnail = items[activeIndex].querySelector('img');
-        if (!thumbnail) return;
+    
+        activeIndex = index;
+    
+        const thumbnail = items[index].querySelector('img');
+    
         const imageWidth =
+            preparedPhoto?.naturalWidth ||
             thumbnail.naturalWidth ||
             Number(thumbnail.getAttribute('width'));
-
+    
         const imageHeight =
+            preparedPhoto?.naturalHeight ||
             thumbnail.naturalHeight ||
             Number(thumbnail.getAttribute('height'));
-
+    
         viewer.style.setProperty(
             '--portfolio-ratio',
             imageWidth > 0 && imageHeight > 0
                 ? String(imageWidth / imageHeight)
                 : String(4 / 3)
         );
+    
         expanded.src = thumbnail.getAttribute('src');
         expanded.alt = thumbnail.alt;
         caption.textContent = thumbnail.alt;
-
+    
         counter.textContent =
             `${String(activeIndex + 1).padStart(2, '0')} / ` +
             `${String(items.length).padStart(2, '0')}`;
+    }
+    
+    async function display(index) {
+        const target =
+            (index + items.length) % items.length;
+    
+        if (!viewer.open) {
+            commitPhoto(target);
+            preloadNeighbours();
+            return;
+        }
+    
+        if (navigationBusy) return;
+    
+        navigationBusy = true;
+    
+        const version = ++navigationVersion;
+    
+        viewport.style.pointerEvents = 'none';
+    
+        const isCurrent = () =>
+            version === navigationVersion && viewer.open;
+    
+        const animate =
+            !window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches &&
+            typeof viewport.animate === 'function';
+    
+        try {
+            const photo = await preparePhoto(target);
+    
+            if (!isCurrent()) return;
+    
+            if (animate) {
+                photoFade = viewport.animate(
+                    [{ opacity: 1 }, { opacity: 0 }],
+                    { duration: 100, fill: 'forwards' }
+                );
+    
+                await photoFade.finished;
+            }
+    
+            if (!isCurrent()) return;
+    
+            commitPhoto(target, photo);
+    
+            await expanded.decode();
+    
+            if (!isCurrent()) return;
+    
+            preloadNeighbours();
+    
+            if (animate) {
+                photoFade.cancel();
+    
+                photoFade = viewport.animate(
+                    [{ opacity: 0 }, { opacity: 1 }],
+                    { duration: 100, fill: 'forwards' }
+                );
+    
+                await photoFade.finished;
+            }
+    
+        } catch (error) {
+            if (isCurrent()) {
+                console.warn('Gallery navigation interrupted', error);
+            }
+    
+        } finally {
+            if (version === navigationVersion) {
+                photoFade?.cancel();
+                photoFade = null;
+                navigationBusy = false;
+                viewport.style.pointerEvents = '';
+            }
+        }
     }
 
     function closeViewer() {
