@@ -3246,12 +3246,21 @@ button {
     transition: border-color .22s ease, transform .22s ease;
 }
 
-.portfolio-page .portfolio-gallery-card::after {
-    content: "";
+.portfolio-page .portfolio-card-action {
     position: absolute;
-    inset: 40% 0 0;
-    z-index: 0;
-    background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,0));
+    z-index: 1;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    background: rgba(0,0,0,.65);
+    color: var(--cta-gold);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
     pointer-events: none;
 }
 
@@ -3261,31 +3270,6 @@ button {
     height: 100%;
     object-fit: cover;
     transition: transform .6s var(--ease);
-}
-
-.portfolio-page .portfolio-card-index,
-.portfolio-page .portfolio-card-action {
-    position: absolute;
-    z-index: 1;
-    bottom: 17px;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    pointer-events: none;
-}
-
-.portfolio-page .portfolio-card-index { left: 18px; }
-.portfolio-page .portfolio-card-index span { color: rgba(255,255,255,.7); }
-.portfolio-page .portfolio-card-action { right: 18px; text-align: right; }
-.portfolio-page .portfolio-card-action span {
-    display: inline-block;
-    margin-left: 4px;
-    color: var(--accent-bright);
-    font-size: 15px;
-    line-height: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
