@@ -1682,9 +1682,19 @@ document.addEventListener('DOMContentLoaded', () => {
     /* Restore normal state when closed */
 
     viewer.addEventListener('close', () => {
+        navigationVersion++;
+    
+        photoFade?.cancel();
+        photoFade = null;
+    
+        navigationBusy = false;
+        viewport.style.pointerEvents = '';
+    
+        photoCache.clear();
+    
         resetZoom();
         expanded.removeAttribute('src');
-
+    
         if (openingButton?.isConnected) {
             openingButton.focus();
         }
