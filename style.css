@@ -3052,10 +3052,6 @@ button {
 }
 
 @media (max-width: 900px) {
-    .footer-links {
-        gap: 10px 20px;
-    }
-
     .service-detail-grid {
         grid-template-columns: 1fr;
         gap: 24px;
