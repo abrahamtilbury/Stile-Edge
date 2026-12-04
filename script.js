@@ -1523,13 +1523,16 @@ document.addEventListener('DOMContentLoaded', () => {
     /* Open / close / navigate */
 
     items.forEach((button, index) => {
-        button.addEventListener('click', () => {
+        button.addEventListener('click', event => {
             openingButton = button;
             display(index);
-
+    
             if (typeof viewer.showModal === 'function') {
                 viewer.showModal();
-                closeButton.focus();
+    
+                if (event.detail === 0) {
+                    closeButton.focus();
+                }
             }
         });
     });
