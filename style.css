@@ -3023,14 +3023,19 @@ button {
 
 @media (max-width: 960px) {
     .top-bar .top-bar-mobile,
-    .top-bar .top-bar-address,
-    .top-bar .top-bar-hours {
+    .top-bar .top-bar-address {
         display: none;
     }
 
     .top-bar-inner {
         justify-content: center;
         gap: var(--space-5);
+    }
+}
+
+@media (max-width: 720px) {
+    .top-bar .top-bar-hours {
+        display: none;
     }
 }
 
