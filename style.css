@@ -4397,23 +4397,6 @@ button {
 
 }
 
-/* Small phones */
-@media (max-width: 390px) {
-    #contact-details .contact-detail {
-        padding: 16px 14px;
-    }
-
-    #contact-details .contact-detail:nth-child(3) .contact-detail-link,
-    #contact-details .contact-detail:nth-child(4) .contact-detail-link {
-        font-size: 13px;
-    }
-
-    #contact-details .contact-detail:nth-child(3) .contact-detail-arrow,
-    #contact-details .contact-detail:nth-child(4) .contact-detail-arrow {
-        display: none;
-    }
-}
-
 
 /* =========================================================
    SHARED HEADER - SITE SEARCH
